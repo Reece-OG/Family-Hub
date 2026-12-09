@@ -1,0 +1,3 @@
+# v5.1.0 — shell scripts run on the Linux LXC host; keep LF even when the
+# repo is pushed from Windows.
+*.sh text eol=lf

@@ -1,0 +1,385 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ===========================================================================
+   v5.2.0 — theme presets.
+   <html data-theme="bold|pastel"> picks the preset (server-rendered, see
+   lib/theme-server.ts); the .dark class on <html> picks the mode. Colour
+   tokens are space-separated RGB so `rgb(var(--x) / .5)` works everywhere.
+   Components only read tokens — never hard-code a preset colour.
+   =========================================================================== */
+
+/* ---------- Bold · light (also the fallback when no preset is set) ------- */
+:root {
+  color-scheme: light dark;
+  --bg: 244 244 248;
+  --surface: 255 255 255;
+  --surface-2: 240 240 246;
+  --text: 20 20 28;
+  --text-muted: 107 107 122;
+  --border: 227 227 234;
+  --brand: 124 58 237;
+  --brand-ink: 109 40 217;     /* brand used as text on surfaces */
+  --on-brand: 255 255 255;     /* text on a brand-filled button/pill */
+
+  --nav-bg: 20 20 28;
+  --nav-text: 226 226 236;
+  --nav-muted: 150 150 168;
+  --nav-hover: 38 38 52;
+  --nav-border: 38 38 52;
+  --nav-active-bg: 124 58 237;
+  --nav-active-text: 255 255 255;
+
+  --hero-from: #7c3aed;
+  --hero-to: #3a86ff;
+  --hero-text: 255 255 255;
+
+  --radius: 1.125rem;          /* .card */
+  --radius-xl: 0.75rem;        /* tailwind rounded-xl */
+  --radius-2xl: 1rem;          /* tailwind rounded-2xl */
+  --font-head: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --head-weight: 800;
+  --shadow: 0 12px 30px -18px rgba(20, 20, 40, 0.35);
+}
+
+/* ---------- Bold · dark ------------------------------------------------- */
+.dark {
+  --bg: 12 13 20;
+  --surface: 22 24 36;
+  --surface-2: 31 34 49;
+  --text: 241 241 246;
+  --text-muted: 154 156 176;
+  --border: 42 45 62;
+  --brand: 157 107 255;
+  --brand-ink: 177 140 255;
+  --on-brand: 255 255 255;
+
+  --nav-bg: 7 8 13;
+  --nav-text: 226 226 236;
+  --nav-muted: 120 122 140;
+  --nav-hover: 26 28 40;
+  --nav-border: 26 28 40;
+  --nav-active-bg: 157 107 255;
+  --nav-active-text: 255 255 255;
+
+  --hero-from: #5b21b6;
+  --hero-to: #1d4ed8;
+  --shadow: 0 12px 30px -18px rgba(0, 0, 0, 0.8);
+}
+
+/* ---------- Pastel · light ---------------------------------------------- */
+html[data-theme="pastel"] {
+  --bg: 251 247 242;
+  --surface: 255 253 250;
+  --surface-2: 245 239 231;
+  --text: 59 52 46;
+  --text-muted: 141 131 121;
+  --border: 236 228 217;
+  --brand: 233 162 131;
+  --brand-ink: 184 98 64;
+  --on-brand: 59 37 27;
+
+  --nav-bg: 245 239 231;
+  --nav-text: 90 82 74;
+  --nav-muted: 141 131 121;
+  --nav-hover: 236 228 217;
+  --nav-border: 236 228 217;
+  --nav-active-bg: 248 213 194;
+  --nav-active-text: 59 52 46;
+
+  --hero-from: #fde2d3;
+  --hero-to: #e3ecfa;
+  --hero-text: 59 52 46;
+
+  --radius: 1.5rem;
+  --radius-xl: 1rem;
+  --radius-2xl: 1.375rem;
+  --font-head: ui-rounded, "SF Pro Rounded", "Nunito", "Quicksand", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --head-weight: 700;
+  --shadow: 0 10px 30px -22px rgba(120, 90, 60, 0.35);
+}
+
+/* ---------- Pastel · dark ----------------------------------------------- */
+html[data-theme="pastel"].dark {
+  --bg: 33 30 28;
+  --surface: 42 38 36;
+  --surface-2: 51 46 43;
+  --text: 242 235 228;
+  --text-muted: 169 159 149;
+  --border: 61 55 51;
+  --brand: 240 184 156;
+  --brand-ink: 240 184 156;
+  --on-brand: 42 31 25;
+
+  --nav-bg: 27 25 23;
+  --nav-text: 226 218 210;
+  --nav-muted: 150 140 130;
+  --nav-hover: 42 38 36;
+  --nav-border: 42 38 36;
+  --nav-active-bg: 74 61 54;
+  --nav-active-text: 242 235 228;
+
+  --hero-from: #3a2f2a;
+  --hero-to: #2b3340;
+  --hero-text: 242 235 228;
+  --shadow: 0 10px 30px -22px rgba(0, 0, 0, 0.8);
+}
+
+h1, h2, h3, .font-head {
+  font-family: var(--font-head);
+}
+
+html, body {
+  height: 100%;
+}
+body {
+  background: rgb(var(--bg));
+  color: rgb(var(--text));
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+.card {
+  background: rgb(var(--surface));
+  border: 1px solid rgb(var(--border));
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.input, .select, .textarea {
+  background: rgb(var(--surface-2));
+  color: rgb(var(--text));
+  border: 1px solid rgb(var(--border));
+  border-radius: 0.75rem;
+  padding: 0.625rem 0.875rem;
+  width: 100%;
+  outline: none;
+  transition: border-color .15s, box-shadow .15s;
+}
+.input:focus, .select:focus, .textarea:focus {
+  border-color: rgb(var(--brand));
+  box-shadow: 0 0 0 3px rgb(var(--brand) / 0.25);
+}
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  padding: 0.625rem 1rem;
+  /* v5.2.0 — pill buttons in both presets. */
+  border-radius: 9999px;
+  font-weight: 600;
+  transition: transform .05s, background-color .15s, opacity .15s;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+.btn:active { transform: translateY(1px); }
+.btn:disabled { opacity: .6; cursor: not-allowed; }
+/* Smaller variant used for top-of-page toolbar actions so they match the
+   segmented Day/Week/Month-style tab buttons and stay consistent across every
+   main view. Matches px-2.5 py-1.5 text-xs on mobile, px-3 py-2 text-sm >= sm. */
+.btn-sm {
+  padding: 0.375rem 0.625rem;
+  font-size: 0.75rem;
+  line-height: 1rem;
+  gap: 0.375rem;
+  border-radius: 9999px;
+}
+@media (min-width: 640px) {
+  .btn-sm {
+    padding: 0.5rem 0.75rem;
+    font-size: 0.875rem;
+    line-height: 1.25rem;
+  }
+}
+.btn-primary {
+  background: rgb(var(--brand));
+  color: rgb(var(--on-brand));
+}
+.btn-primary:hover { filter: brightness(1.05); }
+.btn-secondary {
+  background: rgb(var(--surface-2));
+  color: rgb(var(--text));
+  border-color: rgb(var(--border));
+}
+.btn-ghost {
+  background: transparent;
+  color: rgb(var(--text));
+}
+.btn-ghost:hover { background: rgb(var(--surface-2)); }
+.btn-danger {
+  background: #dc2626;
+  color: white;
+}
+
+.muted { color: rgb(var(--text-muted)); }
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.5rem;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  background: rgb(var(--surface-2));
+  border: 1px solid rgb(var(--border));
+}
+
+/* Calendar grid */
+.cal-grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 1px;
+  background: rgb(var(--border));
+  border: 1px solid rgb(var(--border));
+  border-radius: 1rem;
+  overflow: hidden;
+}
+.cal-cell {
+  background: rgb(var(--surface));
+  /* v4.8.2 — viewport-scaled min-height so the month view fills the
+     available window space instead of leaving a big empty stripe at the
+     bottom of a 1080p kiosk. Reserves ~280px for the app shell + page
+     header + month nav, divides what's left across the 6 visible rows.
+     Floor at 80px so mobile doesn't squash to unreadable, cap at 200px
+     so 4K displays don't end up with comically tall cells. */
+  min-height: clamp(80px, calc((100vh - 280px) / 6), 200px);
+  /* v5.1.0 — the calendar body is CSS-zoomed by the per-device scale, which
+     multiplies this height too. Divide by the same factor so the six rows
+     still fit the window at L / XL; the 80px floor and 200px cap scale with
+     the zoom, which is what you want on a big screen. */
+  min-height: clamp(80px, calc((100vh - 280px) / 6 / var(--cal-scale, 1)), 200px);
+  /* v5.2.1 — when CalendarView has measured the free space below the grid
+     it sets --cal-cell-h so the month fills the screen exactly (no 200 px
+     cap, any number of week rows, any zoom). */
+  min-height: var(--cal-cell-h, clamp(80px, calc((100vh - 280px) / 6 / var(--app-zoom, 1) / var(--cal-scale, 1)), 200px));
+  padding: 0.4rem;
+  position: relative;
+  font-size: 0.85rem;
+}
+.cal-cell.not-month {
+  background: rgb(var(--surface-2));
+  opacity: .55;
+}
+.cal-cell.today .daynum {
+  background: rgb(var(--brand));
+  color: white;
+  border-radius: 9999px;
+  padding: 0 .4rem;
+}
+.cal-event {
+  display: block;
+  margin-top: 3px;
+  padding: 2px 6px;
+  border-radius: 6px;
+  font-size: 0.72rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  cursor: pointer;
+}
+
+/* Paint splash canvas */
+.paint-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 0;
+}
+
+/* Utility: blurred glass */
+.glass {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+.dark .glass {
+  background: rgba(22,24,32,0.65);
+}
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: rgba(128,128,128,0.35); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(128,128,128,0.55); }
+
+
+/* ===========================================================================
+   v5.2.0 — shared refresh components
+   =========================================================================== */
+
+/* Event chips. Set --ev (any CSS background — family colour or a striped
+   gradient for multi-person events) and --ev-solid (one solid colour) inline
+   via eventChipStyle(); the preset decides how they're painted. */
+.ev-chip {
+  background: var(--ev, rgb(var(--brand)));
+  color: #fff;
+}
+html[data-theme="pastel"] .ev-chip {
+  /* A white wash over the family colour turns any vivid colour (or stripe
+     gradient) into its pastel, with dark ink on top. */
+  background: linear-gradient(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.62)), var(--ev, rgb(var(--brand)));
+  color: rgb(var(--text));
+}
+html[data-theme="pastel"].dark .ev-chip {
+  background: linear-gradient(rgb(var(--surface) / 0.74), rgb(var(--surface) / 0.74)), var(--ev, rgb(var(--brand)));
+  color: rgb(var(--text));
+  box-shadow: inset 3px 0 0 var(--ev-solid, rgb(var(--brand)));
+}
+/* Icon squares that reuse the chip colours but shouldn't get the edge. */
+html[data-theme="pastel"].dark .ev-chip.ev-flat { box-shadow: none; }
+
+/* Hero banner (dashboard clock + weather). */
+.fh-hero {
+  background: linear-gradient(135deg, var(--hero-from), var(--hero-to));
+  color: rgb(var(--hero-text));
+  border-radius: var(--radius);
+}
+.fh-hero .muted { color: rgb(var(--hero-text) / 0.8); }
+
+/* Navigation surfaces re-map the generic tokens locally, so everything
+   inside (btn-ghost, .muted, borders, ThemeToggle…) picks up nav colours
+   without knowing it's in the nav. */
+.fh-nav {
+  --surface: var(--nav-bg);
+  --surface-2: var(--nav-hover);
+  --text: var(--nav-text);
+  --text-muted: var(--nav-muted);
+  --border: var(--nav-border);
+  background: rgb(var(--nav-bg));
+  color: rgb(var(--nav-text));
+}
+.fh-nav-active {
+  background: rgb(var(--nav-active-bg));
+  color: rgb(var(--nav-active-text));
+}
+
+/* Family avatar bubble — --c is the member's colour. */
+.fh-avatar {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 9999px;
+  background: color-mix(in srgb, var(--c, rgb(var(--brand))) 22%, rgb(var(--surface)));
+  border: 2px solid var(--c, rgb(var(--brand)));
+  flex: none;
+}
+html[data-theme="pastel"] .fh-avatar {
+  border-color: rgb(var(--surface));
+  background: color-mix(in srgb, var(--c, rgb(var(--brand))) 40%, rgb(var(--surface)));
+}
+
+/* Sticky notes: Bold keeps the playful tilt, Pastel lies flat. */
+html[data-theme="pastel"] .fh-note {
+  --tw-rotate: 0deg;
+  border-color: transparent;
+  border-radius: var(--radius-xl);
+  box-shadow: none;
+}
+html[data-theme="pastel"].dark .fh-note { filter: saturate(0.75) brightness(0.88); }
+
+/* v5.2.1 — whole-app zoom (lib/screen-zoom.ts) multiplies vh-based sizes,
+   so divide them back out. Fixed overlays (inset-0) are unaffected. */
+.min-h-screen { min-height: calc(100vh / var(--app-zoom, 1)); }
